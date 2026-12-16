@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İTÜ Not Hesaplama 2026 | Harf Notu (BA+, BB+), VF Şartı ve Çan Eğrisi</title>
+  <meta name="description" content="İstanbul Teknik Üniversitesi (İTÜ) 15'li harf notu sistemi (AA, BA+, BA, BB+...), VF (Vizesiz Başarısız) kontrolü, T-skoru çan eğrisi ve GNO ortalama hesaplayıcı.">
+  <link rel="canonical" href="https://ismail1903.github.io/uninot/itu-not-hesaplama.html">
+  <meta property="og:title" content="İTÜ Harf Notu & VF Hesaplama | İstanbul Teknik Üniversitesi">
+  <meta property="og:description" content="İTÜ dersleri için VF barajı kontrolü, 15'li harf notu simülatörü ve dönem ortalaması hesaplama aracı.">
+  <meta property="og:url" content="https://ismail1903.github.io/uninot/itu-not-hesaplama.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "İTÜ harf notu katsayıları nelerdir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "İTÜ lisans yönetmeliğinde 15 farklı harf notu bulunur: AA (4.00), BA+ (3.75), BA (3.50), BB+ (3.25), BB (3.00), CB+ (2.75), CB (2.50), CC+ (2.25), CC (2.00), DC+ (1.75), DC (1.50), DD+ (1.25), DD (1.00), FF (0.00) ve VF (0.00)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "İTÜ'de VF (Vizesiz Başarısız) nedir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "VF, yıl içi çalışmaları (vize, ödev, quiz, laboratuvar) ders kataloğunda belirtilen minimum barajı sağlayamayan öğrencilere verilen nottur. VF alan öğrenci final sınavına giremez ve dersten başarısız sayılır."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#10b981; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .topbar { background:#0f172a; color:#fff; padding:12px 16px; font-size:14px; }
+    .topbar-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+    .nav-links a { color:#cbd5e1; text-decoration:none; padding:5px 10px; border-radius:6px; background:rgba(255,255,255,0.08); font-weight:500; }
+    .nav-links a:hover, .nav-links a.active { background:var(--primary); color:#fff; }
+    .container { max-width:960px; margin:24px auto; padding:0 16px; }
+    header { margin-bottom:24px; }
+    h1 { font-size:26px; margin-bottom:8px; }
+    .subtitle { color:var(--muted); font-size:15px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:20px; margin-bottom:24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+    .card h2 { font-size:18px; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    .field { margin-bottom:12px; }
+    label { display:block; font-size:13px; font-weight:600; margin-bottom:4px; color:var(--muted); }
+    input { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:15px; }
+    input:focus { outline:none; border-color:var(--primary); }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button { width:100%; padding:11px; background:var(--primary); color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer; margin-top:6px; }
+    button:hover { background:var(--primary-dark); }
+    .result-box { margin-top:14px; padding:14px; border-radius:8px; background:#eff6ff; border:1px solid #bfdbfe; }
+    .vf-ok { background:#dcfce7; color:#166534; padding:8px 10px; border-radius:6px; font-size:13px; font-weight:600; margin-bottom:10px; }
+    .vf-fail { background:#fee2e2; color:#991b1b; padding:8px 10px; border-radius:6px; font-size:13px; font-weight:600; margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; }
+    th { background:#f1f5f9; }
+    .seo-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; margin-top:24px; }
+    .seo-box h2 { font-size:19px; margin-bottom:10px; }
+    .seo-box p { color:var(--muted); font-size:14px; margin-bottom:10px; }
+    footer { text-align:center; color:var(--muted); font-size:13px; padding:24px 16px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>ÜniNot Hesaplayıcı</strong>
+      <div class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="aof-not-hesaplama.html">Anadolu AÖF</a>
+        <a href="deu-not-hesaplama.html">DEÜ (Çan Eğrisi)</a>
+        <a href="itu-not-hesaplama.html" class="active">İTÜ (Harf & VF)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>İTÜ Not Hesaplama, VF Kontrolü ve Çan Eğrisi Simülatörü</h1>
+      <p class="subtitle">Yıl içi puanınızla VF riskini kontrol edin; sınıf ortalaması ve standart sapmaya göre İTÜ 15'li harf notu karşılığınızı görün.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Yıl İçi (VF) & Final Bilgileri</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="yilIci">Yıl İçi Ortalamanız (0-100)</label>
+            <input type="number" id="yilIci" value="42" min="0" max="100">
+          </div>
+          <div class="field">
+            <label for="yilIciOran">Yıl İçi Ağırlığı (%)</label>
+            <input type="number" id="yilIciOran" value="50" min="0" max="100">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="vfBaraj">Dersin VF Barajı (0 = Yok)</label>
+            <input type="number" id="vfBaraj" value="30" min="0" max="100">
+          </div>
+          <div class="field">
+            <label for="final">Final Notu (0-100)</label>
+            <input type="number" id="final" value="60" min="0" max="100">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="ort">Sınıf Ortalaması (μ)</label>
+            <input type="number" id="ort" value="46" min="1" max="100">
+          </div>
+          <div class="field">
+            <label for="sd">Standart Sapma (σ)</label>
+            <input type="number" id="sd" value="15" min="1" max="50">
+          </div>
+        </div>
+        <button onclick="hesaplaITU()">İTÜ Harf Notunu ve VF Durumunu Hesapla</button>
+      </div>
+
+      <div class="card">
+        <h2>2. Hesaplama Sonucu</h2>
+        <div class="result-box" style="margin-top:0;" id="ituOut"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>İTÜ 15'li Harf Notu ve Başarı Katsayıları Tablosu</h2>
+      <table>
+        <thead>
+          <tr><th>Harf Notu</th><th>Katsayı</th><th>Açıklama</th><th>Harf Notu</th><th>Katsayı</th><th>Açıklama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>AA</strong></td><td>4.00</td><td>Mükemmel</td><td><strong>CC+</strong></td><td>2.25</td><td>Yeterli üzeri</td></tr>
+          <tr><td><strong>BA+</strong></td><td>3.75</td><td>Çok iyi üzeri</td><td><strong>CC</strong></td><td>2.00</td><td>Yeterli</td></tr>
+          <tr><td><strong>BA</strong></td><td>3.50</td><td>Çok iyi</td><td><strong>DC+</strong></td><td>1.75</td><td>Koşullu-geçer</td></tr>
+          <tr><td><strong>BB+</strong></td><td>3.25</td><td>İyi üzeri</td><td><strong>DC</strong></td><td>1.50</td><td>Koşullu-geçer</td></tr>
+          <tr><td><strong>BB</strong></td><td>3.00</td><td>İyi</td><td><strong>DD+</strong></td><td>1.25</td><td>Koşullu-geçer</td></tr>
+          <tr><td><strong>CB+</strong></td><td>2.75</td><td>Orta üzeri</td><td><strong>DD</strong></td><td>1.00</td><td>Koşullu-geçer</td></tr>
+          <tr><td><strong>CB</strong></td><td>2.50</td><td>Orta</td><td><strong>FF / VF</strong></td><td>0.00</td><td>Başarısız / Vizesiz Başarısız</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="seo-box">
+      <h2>İTÜ Harf Notu ve VF Sistemi Nasıl Uygulanır?</h2>
+      <p>İstanbul Teknik Üniversitesi Lisans Eğitim ve Öğretim Yönetmeliği'ne göre ders değerlendirmesinde klasik 9'lu sistem yerine <strong>BA+, BB+, CB+, CC+, DC+, DD+</strong> ara basamaklarını içeren 15'li harf notu skalası kullanılır. Bu yapı, puan aralığındaki küçük farkların ortalamaya daha adil yansımasını sağlar.</p>
+      <p>Öğretim üyesi tarafından ders izlencesinde (syllabus) yıl içi başarı şartı tanımlanmışsa, dönem içi ortalaması bu sınırın altında kalan öğrenciler final sınavına alınmaz ve transkriptlerine <strong>VF</strong> notu işlenir.</p>
+    </div>
+  </div>
+
+  <footer>ÜniNot — Bağımsız Öğrenci Not ve Ortalama Hesaplama Aracı</footer>
+
+  <script>
+    function ituGradeFromT(t) {
+      if (t >= 65) return { h: 'AA', k: '4.00' };
+      if (t >= 62.5) return { h: 'BA+', k: '3.75' };
+      if (t >= 60) return { h: 'BA', k: '3.50' };
+      if (t >= 57.5) return { h: 'BB+', k: '3.25' };
+      if (t >= 55) return { h: 'BB', k: '3.00' };
+      if (t >= 52.5) return { h: 'CB+', k: '2.75' };
+      if (t >= 50) return { h: 'CB', k: '2.50' };
+      if (t >= 47.5) return { h: 'CC+', k: '2.25' };
+      if (t >= 45) return { h: 'CC', k: '2.00' };
+      if (t >= 42.5) return { h: 'DC+', k: '1.75' };
+      if (t >= 40) return { h: 'DC', k: '1.50' };
+      if (t >= 37.5) return { h: 'DD+', k: '1.25' };
+      if (t >= 35) return { h: 'DD', k: '1.00' };
+      return { h: 'FF', k: '0.00' };
+    }
+
+    function hesaplaITU() {
+      const yi = parseFloat(document.getElementById('yilIci').value) || 0;
+      const yio = parseFloat(document.getElementById('yilIciOran').value) || 50;
+      const vf = parseFloat(document.getElementById('vfBaraj').value) || 0;
+      const fin = parseFloat(document.getElementById('final').value) || 0;
+      const ort = parseFloat(document.getElementById('ort').value) || 50;
+      const sd = Math.max(1, parseFloat(document.getElementById('sd').value) || 10);
+      const out = document.getElementById('ituOut');
+
+      if (vf > 0 && yi < vf) {
+        out.innerHTML = `
+          <div class="vf-fail">VF UYARISI: Yıl içi ortalamanız (${yi}) dersin VF barajı (${vf}) altında!</div>
+          <p style="font-size:14px;">Mevcut yıl içi notunuzla final sınavına girme hakkı elde edilemiyor. Harf notu: <strong>VF (0.00)</strong>.</p>
+        `;
+        return;
+      }
+
+      const fo = 100 - yio;
+      const ham = (yi * yio + fin * fo) / 100;
+      const t = 50 + 10 * ((ham - ort) / sd);
+      const g = ituGradeFromT(t);
+
+      out.innerHTML = `
+        <div class="vf-ok">VF Kontrolü Başarılı: Final sınavına girebilirsiniz.</div>
+        <p style="font-size:15px;margin-bottom:6px;"><strong>Ham Başarı Notu:</strong> ${ham.toFixed(2)} / 100</p>
+        <p style="font-size:15px;margin-bottom:6px;"><strong>Hesaplanan T-Skoru:</strong> ${t.toFixed(2)}</p>
+        <p style="font-size:20px;color:#1e3a8a;"><strong>Tahmini İTÜ Harf Notu: ${g.h} (${g.k})</strong></p>
+      `;
+    }
+
+    hesaplaITU();
+  </script>
+</body>
+</html>
